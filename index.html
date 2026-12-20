@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>關於我 | 老師・前鴻海人・旅遊愛好者</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #253349;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #334155;
+      --nav-bg: rgba(15, 23, 42, 0.85);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-strong: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --border: #e2e8f0;
+      --nav-bg: rgba(248, 250, 252, 0.88);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* 頂部捲動進度條 */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* 固定導覽列 */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.08) rotate(-6deg);
+      box-shadow: 0 0 0 6px var(--accent-soft);
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.08rem;
+      min-height: 1.8em;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* 卡片與捲動淡入動畫 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 72px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .card p + p {
+      margin-top: 12px;
+    }
+
+    /* 互動關鍵字標籤 */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .tag.active {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .tag-detail {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-size: 0.95rem;
+      color: var(--text);
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 可展開收合的經歷清單 */
+    .exp-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .exp-item {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .exp-header {
+      width: 100%;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: inherit;
+    }
+
+    .exp-header:hover {
+      background: var(--card-hover);
+    }
+
+    .exp-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .role-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .exp-arrow {
+      font-size: 0.9rem;
+      color: var(--accent);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .exp-item.open .exp-arrow {
+      transform: rotate(180deg);
+    }
+
+    .exp-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 18px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .exp-item.open .exp-body {
+      max-height: 220px;
+      padding: 0 18px 16px;
+    }
+
+    /* 旅遊靈感互動區 */
+    .travel-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px dashed var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .travel-text {
+      flex: 1 1 260px;
+      font-size: 0.95rem;
+    }
+
+    .travel-text strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .action-btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      font-family: inherit;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-strong);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* 聯絡連結 */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .links a,
+    .links button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .links a:hover,
+    .links button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* 回到頂部按鈕 */
+    #back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Toast 通知 */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1200;
+      box-shadow: var(--shadow);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links a {
+        display: none;
+      }
+      .card {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">關於我</a>
+      <div class="nav-links">
+        <a href="#about">簡介</a>
+        <a href="#keywords">關鍵字</a>
+        <a href="#experience">經歷</a>
+        <a href="#travel">旅遊</a>
+        <a href="#contact">聯絡</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="切換深淺模式">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">淺色</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <!-- 個人頭像與標題區：可替換成你的名字或暱稱 -->
+    <header>
+      <div class="avatar" id="avatar" title="點我打個招呼！">師</div>
+      <h1>你好，我是一位老師</h1>
+      <p class="subtitle">
+        <span id="typewriter"></span><span class="cursor"></span>
+      </p>
+    </header>
+
+    <!-- 關於我 -->
+    <section id="about" class="card">
+      <h2>關於我</h2>
+      <p>
+        我目前是一名老師，享受在教學中與學生交流、把複雜的事情講清楚的過程。
+        在站上講台之前，我曾在鴻海工作過，這段產業經歷讓我養成了務實、有效率的思考習慣，也讓我能在課堂上分享更多書本以外的實務視角。
+      </p>
+      <p>
+        工作之餘，我最大的興趣就是旅遊——喜歡走進不同的城市與風景，用雙腳認識世界，也為生活與教學累積新的靈感。
+      </p>
+    </section>
+
+    <!-- 互動關鍵字 -->
+    <section id="keywords" class="card">
+      <h2>
+        我的關鍵字
+        <span class="card-hint">點點看每個標籤</span>
+      </h2>
+      <div class="tags" id="tag-container">
+        <button class="tag active" type="button" data-desc="喜歡把知識拆解成好理解的步驟，在課堂上與學生雙向互動，陪著學習者一起找到思考的方法。">教育與教學</button>
+        <button class="tag" type="button" data-desc="曾在鴻海科技集團歷練，體驗過大型企業的節奏與標準，學會有效率地解決問題與跨團隊溝通。">鴻海工作經歷</button>
+        <button class="tag" type="button" data-desc="把產業現場的實務經驗帶進教育現場，讓學生不只是為了考試，也能看見知識在真實世界裡的用途。">跨界視角</button>
+        <button class="tag" type="button" data-desc="透過旅行跳脫日常視角，探索不同城市的文化、風景與美食，把世界當成最棒的教室。">旅遊探索</button>
+        <button class="tag" type="button" data-desc="不論是教學方式、科技工具還是世界的大小事，都保持好奇心，持續更新自己的視野。">終身學習</button>
+      </div>
+      <div class="tag-detail" id="tag-detail">
+        喜歡把知識拆解成好理解的步驟，在課堂上與學生雙向互動，陪著學習者一起找到思考的方法。
+      </div>
+    </section>
+
+    <!-- 可展開收合的經歷 -->
+    <section id="experience" class="card">
+      <h2>
+        經歷
+        <span class="card-hint">點擊展開詳細說明</span>
+      </h2>
+      <div class="exp-list">
+        <div class="exp-item open">
+          <button class="exp-header" type="button">
+            <div>
+              <div class="exp-title">老師</div>
+              <div class="role-meta">現職 ｜ 教學與教育現場</div>
+            </div>
+            <span class="exp-arrow">▼</span>
+          </button>
+          <div class="exp-body">
+            專注於教學與學生引導，結合過往產業經驗，幫助學習者建立清晰的思考方式與實務觀念，讓學習變得更貼近生活。
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <button class="exp-header" type="button">
+            <div>
+              <div class="exp-title">鴻海科技集團（Foxconn）</div>
+              <div class="role-meta">過往經歷 ｜ 科技產業</div>
+            </div>
+            <span class="exp-arrow">▼</span>
+          </button>
+          <div class="exp-body">
+            在大型科技企業歷練的期間，累積了團隊協作、問題解決與跨部門溝通的實戰經驗，也培養出注重細節與效率的工作習慣。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 興趣：旅遊 -->
+    <section id="travel" class="card">
+      <h2>興趣：旅遊</h2>
+      <p>
+        旅遊對我來說不只是放鬆，更是重新觀察世界的方式。無論是體驗當地文化、品嚐在地美食，還是單純換個環境走走，都能讓我帶著滿滿的能量回到生活與課堂之中。
+      </p>
+      <div class="travel-box">
+        <div class="travel-text">
+          <strong id="travel-title">今日旅行靈感</strong>
+          <span id="travel-desc">按一下右邊按鈕，看看我最喜歡的旅行小風格！</span>
+        </div>
+        <button class="action-btn" id="travel-btn" type="button">抽一個旅行風格</button>
+      </div>
+    </section>
+
+    <!-- 聯絡方式：上傳 GitHub 前請替換成你的實際連結與 Email -->
+    <section id="contact" class="card">
+      <h2>找到我</h2>
+      <div class="links">
+        <a href="https://github.com/你的帳號" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:you@example.com">寄信給我</a>
+        <button type="button" id="copy-email" data-email="you@example.com">複製 Email</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 個人自我介紹 ｜ Hosted on GitHub Pages</p>
+    </footer>
+  </main>
+
+  <button id="back-to-top" type="button" aria-label="回到頂部">↑</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 1. 主題切換（會記憶使用者的選擇）
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      themeLabel.textContent = isDark ? "淺色" : "深色";
+      localStorage.setItem("theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    applyTheme(savedTheme || (prefersLight ? "light" : "dark"));
+
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // 2. 動態打字機副標題
+    const phrases = [
+      "教學工作者 ｜ 把複雜的事講清楚",
+      "前鴻海科技集團經歷 ｜ 務實的跨界視角",
+      "旅遊愛好者 ｜ 用雙腳認識這個世界"
+    ];
+    const typewriterEl = document.getElementById("typewriter");
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const current = phrases[phraseIndex];
+      if (!isDeleting) {
+        charIndex++;
+        typewriterEl.textContent = current.slice(0, charIndex);
+        if (charIndex === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        charIndex--;
+        typewriterEl.textContent = current.slice(0, charIndex);
+        if (charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 45 : 95);
+    }
+    typeLoop();
+
+    // 3. Toast 提示小工具
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    // 頭像點擊彩蛋
+    document.getElementById("avatar").addEventListener("click", () => {
+      showToast("嗨！歡迎來到我的個人頁面 👋");
+    });
+
+    // 4. 捲動進度條 & 回到頂部按鈕
+    const progressBar = document.getElementById("progress-bar");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${progress}%`;
+      backToTop.classList.toggle("show", scrollTop > 220);
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // 5. 卡片捲動淡入動畫
+    const cards = document.querySelectorAll(".card");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    cards.forEach((card) => observer.observe(card));
+
+    // 6. 關鍵字標籤互動
+    const tags = document.querySelectorAll(".tag");
+    const tagDetail = document.getElementById("tag-detail");
+
+    tags.forEach((tag) => {
+      tag.addEventListener("click", () => {
+        tags.forEach((t) => t.classList.remove("active"));
+        tag.classList.add("active");
+        tagDetail.style.animation = "none";
+        tagDetail.offsetHeight; // 觸發重繪以重新播放動畫
+        tagDetail.style.animation = null;
+        tagDetail.textContent = tag.dataset.desc;
+      });
+    });
+
+    // 7. 經歷手風琴展開 / 收合
+    document.querySelectorAll(".exp-header").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+
+    // 8. 旅遊靈感隨機抽取
+    const travelIdeas = [
+      { title: "城市漫步派", desc: "不趕行程，挑一條順眼的小巷走進去，用在地人的步調感受城市。" },
+      { title: "美食探索家", desc: "跟著市場和老店的香味走，用味蕾記住每一座城市的個性。" },
+      { title: "自然充電系", desc: "走進山林或海邊，關掉通知、深呼吸，讓身心徹底歸零。" },
+      { title: "文化觀察者", desc: "喜歡逛博物館、書店與歷史街區，把旅途的故事帶回課堂分享。" },
+      { title: "說走就走派", desc: "偶爾不需要太完美的計畫，訂張車票就能遇見意想不到的風景。" }
+    ];
+    let lastTravelIdx = -1;
+    const travelTitle = document.getElementById("travel-title");
+    const travelDesc = document.getElementById("travel-desc");
+
+    document.getElementById("travel-btn").addEventListener("click", () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * travelIdeas.length);
+      } while (idx === lastTravelIdx);
+      lastTravelIdx = idx;
+      travelTitle.textContent = travelIdeas[idx].title;
+      travelDesc.textContent = travelIdeas[idx].desc;
+    });
+
+    // 9. 一鍵複製 Email
+    document.getElementById("copy-email").addEventListener("click", async (e) => {
+      const email = e.currentTarget.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast(`已複製 Email：${email}`);
+      } catch {
+        showToast(`請手動複製：${email}`);
+      }
+    });
+  </script>
+</body>
+</html>
